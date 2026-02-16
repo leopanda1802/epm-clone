@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPM - Estimated Plus-Minus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>DUNKS & THREES</h1>
+                <span class="beta">Pro Basketball Analysis</span>
+            </div>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="/ratings">RATINGS</a></li>
+                    <li><a href="/epm" class="active">EPM</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">TEAMS/PLAYERS</a>
+                        <div class="dropdown-menu">
+                            <div class="teams-grid">
+                                <!-- Team logos will be dynamically generated -->
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="btn btn-secondary">SUBSCRIBE</button>
+                    <button class="btn btn-outline">LOGIN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="page-header">
+            <h2>Estimated Plus-Minus (EPM)</h2>
+            <div class="page-actions">
+                <button class="btn btn-outline" id="compareBtn">Compare EPM</button>
+                <button class="btn btn-outline" id="compareSeasonBtn">Compare Season EPM</button>
+            </div>
+        </section>
+
+        <section class="filters">
+            <div class="filter-group">
+                <label for="age">Age</label>
+                <select id="age">
+                    <option value="">All</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                    <option value="32">32</option>
+                    <option value="33">33</option>
+                    <option value="34">34</option>
+                    <option value="35">35</option>
+                    <option value="36">36</option>
+                    <option value="37">37</option>
+                    <option value="38">38</option>
+                    <option value="39">39</option>
+                    <option value="40">40</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="yos">YOS</label>
+                <select id="yos">
+                    <option value="">All</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="height">Height</label>
+                <select id="height">
+                    <option value="">All</option>
+                    <option value="72">6'0" (72")</option>
+                    <option value="73">6'1" (73")</option>
+                    <option value="74">6'2" (74")</option>
+                    <option value="75">6'3" (75")</option>
+                    <option value="76">6'4" (76")</option>
+                    <option value="77">6'5" (77")</option>
+                    <option value="78">6'6" (78")</option>
+                    <option value="79">6'7" (79")</option>
+                    <option value="80">6'8" (80")</option>
+                    <option value="81">6'9" (81")</option>
+                    <option value="82">6'10" (82")</option>
+                    <option value="83">6'11" (83")</option>
+                    <option value="84">7'0" (84")</option>
+                    <option value="85">7'1" (85")</option>
+                    <option value="86">7'2" (86")</option>
+                    <option value="87">7'3" (87")</option>
+                    <option value="88">7'4" (88")</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="weight">Weight</label>
+                <select id="weight">
+                    <option value="">All</option>
+                    <option value="150">150 lbs</option>
+                    <option value="160">160 lbs</option>
+                    <option value="170">170 lbs</option>
+                    <option value="180">180 lbs</option>
+                    <option value="190">190 lbs</option>
+                    <option value="200">200 lbs</option>
+                    <option value="210">210 lbs</option>
+                    <option value="220">220 lbs</option>
+                    <option value="230">230 lbs</option>
+                    <option value="240">240 lbs</option>
+                    <option value="250">250 lbs</option>
+                    <option value="260">260 lbs</option>
+                    <option value="270">270 lbs</option>
+                    <option value="280">280 lbs</option>
+                    <option value="290">290 lbs</option>
+                    <option value="300">300 lbs</option>
+                    <option value="310">310 lbs</option>
+                    <option value="320">320 lbs</option>
+                    <option value="330">330 lbs</option>
+                    <option value="340">340 lbs</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="positions">Positions</label>
+                <select id="positions">
+                    <option value="">All</option>
+                    <option value="PG">PG</option>
+                    <option value="SG">SG</option>
+                    <option value="SF">SF</option>
+                    <option value="PF">PF</option>
+                    <option value="C">C</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="teams">Teams</label>
+                <select id="teams">
+                    <option value="">All</option>
+                    <option value="ATL">Atlanta Hawks</option>
+                    <option value="BOS">Boston Celtics</option>
+                    <option value="BRK">Brooklyn Nets</option>
+                    <option value="CHO">Charlotte Hornets</option>
+                    <option value="CHI">Chicago Bulls</option>
+                    <option value="CLE">Cleveland Cavaliers</option>
+                    <option value="DAL">Dallas Mavericks</option>
+                    <option value="DEN">Denver Nuggets</option>
+                    <option value="DET">Detroit Pistons</option>
+                    <option value="GSW">Golden State Warriors</option>
+                    <option value="HOU">Houston Rockets</option>
+                    <option value="IND">Indiana Pacers</option>
+                    <option value="LAC">LA Clippers</option>
+                    <option value="LAL">Los Angeles Lakers</option>
+                    <option value="MEM">Memphis Grizzlies</option>
+                    <option value="MIA">Miami Heat</option>
+                    <option value="MIL">Milwaukee Bucks</option>
+                    <option value="MIN">Minnesota Timberwolves</option>
+                    <option value="NOP">New Orleans Pelicans</option>
+                    <option value="NYK">New York Knicks</option>
+                    <option value="OKC">Oklahoma City Thunder</option>
+                    <option value="ORL">Orlando Magic</option>
+                    <option value="PHI">Philadelphia 76ers</option>
+                    <option value="PHO">Phoenix Suns</option>
+                    <option value="POR">Portland Trail Blazers</option>
+                    <option value="SAC">Sacramento Kings</option>
+                    <option value="SAS">San Antonio Spurs</option>
+                    <option value="TOR">Toronto Raptors</option>
+                    <option value="UTA">Utah Jazz</option>
+                    <option value="WAS">Washington Wizards</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <div class="table-header">
+                <h3>EPM DATA</h3>
+                <div class="table-actions">
+                    <button class="btn btn-secondary" id="premiumBtn">This feature requires a Premium subscription. Click here to subscribe.</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table" id="epmTable">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Team</th>
+                            <th>EPM</th>
+                            <th>Estimated Skills</th>
+                            <th>Age</th>
+                            <th>YOS</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>Positions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Player data will be dynamically generated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Stats/Tools</h4>
+                <ul>
+                    <li><a href="/stats/team">Team Stats</a></li>
+                    <li><a href="/compare">Compare EPM</a></li>
+                    <li><a href="/player/compare">Compare Season EPM</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Predictions</h4>
+                <ul>
+                    <li><a href="/games">Games</a></li>
+                    <li><a href="/playoff-probabilities">Playoff Probabilities</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="/about/epm">Estimated Plus-Minus (EPM)</a></li>
+                    <li><a href="/about/epm#e-skills">Estimated Skills</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/terms">Terms of Use</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2026 Snarr Data Science LLC. All rights reserved.</p>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAAcCAYAAADbcIJsAAAACXBIWXMAAARWAAAEVgEvFYtTAAAIb0lEQVR4nO1dvXIbNxDey6QXmRcwozyAOaMHED0j12KjtKIauQxTyZ2Zzq5Cl1ZjqrWKULU4k1Mvj6kHiCK9gHJ6AmRA7orLFYDD/fHHxDcDi3cAFtgDbu/D4seRUgoCAgK+W8QAsGtQ7g8A6K2b0j+sQB0CAgICvPBjeEwBa4QGBo07DAEbhMCwAtYJHQD4G0MntNzmITCsTUIUaXbSBoAWMpWXGbS/QUYzBoAhKDXe9McZsHgEg7UJiKImAPQtzldfvMSwDwDvIIquAKAbDFfAIhEMlj8ajJlwX4oN5GOJMZjQYXJoxkYzoCaW5UKM8ocAkFjTRVEHjdWWiHlEtjR25geoYX2aQoY2ft8gio5AqYHI02L1H2A9idk1DWXcMV2kAeQzWS3x23eWi6drWIaT1E411gZNQ7ytLUl2G/+a9DQheWKtz3U3oYll1BzPcozP3dWui9ahY3lnqH802XOvCV2GT/5KvawhBGeoKaWGqhjulFJNQzkxk6rjxzlKSZRSPaMOAA0FkCjdzLMQK4BWrjbX+ab5ubxkUs582h6rXzujXjE+c5JVBnjdWhHAFxrQOIxYnL5/gHG3zCDQPX49YgaK8m8z2Rp7eP8tGhAq61dmUPYwD8k4TVH0rUHGSBjbYw85LWYk8x52xh2jrsV0eV+qKp3gJixj5i4vfBcvVgHX7BrYGEQGtD3avl">
+        </div>
+    </footer>
+</body>
+</html>
